@@ -1,0 +1,12 @@
+{
+  "tolerance": 0.005,
+  "checks": {
+    "trades": [
+      {
+        "symbol": "ABC",
+        "entry_date": "2024-01-16"
+      }
+    ],
+    "final_equity": 100020
+  }
+}

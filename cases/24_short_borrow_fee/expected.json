@@ -1,0 +1,14 @@
+{
+  "tolerance": 0.005,
+  "checks": {
+    "trades": [
+      {
+        "symbol": "ABC",
+        "side": "short",
+        "entry_date": "2024-01-09",
+        "exit_date": "2024-02-08"
+      }
+    ],
+    "final_equity": 99958.9
+  }
+}

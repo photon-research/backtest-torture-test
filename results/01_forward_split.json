@@ -1,0 +1,15 @@
+{
+  "trades": [
+    {
+      "symbol": "ABC",
+      "side": "long",
+      "qty": 100,
+      "entry_date": "2024-01-08",
+      "entry_price": 100.0,
+      "exit_date": "2024-01-12",
+      "exit_price": 50.0
+    }
+  ],
+  "final_equity": 100000.0,
+  "flags": []
+}

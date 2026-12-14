@@ -1,0 +1,27 @@
+{
+  "trades": [
+    {
+      "symbol": "ABC",
+      "side": "long",
+      "qty": 100.0,
+      "entry_date": "2024-01-09",
+      "entry_price": 100.0,
+      "exit_date": "2024-01-11",
+      "exit_price": 104.0
+    },
+    {
+      "symbol": "ABC",
+      "side": "short",
+      "qty": 100.0,
+      "entry_date": "2024-01-09",
+      "entry_price": 100.0,
+      "exit_date": "2024-01-11",
+      "exit_price": 104.0
+    }
+  ],
+  "final_equity": 100000.0,
+  "flags": [
+    "account_flat",
+    "strategy_pnl_reconciled"
+  ]
+}

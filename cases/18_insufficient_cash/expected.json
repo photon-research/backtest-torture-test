@@ -1,0 +1,16 @@
+{
+  "tolerance": 0.005,
+  "checks": {
+    "trades": [
+      {
+        "symbol": "AAA",
+        "qty": 700
+      },
+      {
+        "symbol": "BBB",
+        "qty": 250
+      }
+    ],
+    "final_equity": 102150
+  }
+}

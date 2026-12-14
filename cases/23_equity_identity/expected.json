@@ -1,0 +1,17 @@
+{
+  "tolerance": 0.005,
+  "checks": {
+    "trades": [
+      {
+        "symbol": "AAA",
+        "exit_date": "2024-01-11"
+      },
+      {
+        "symbol": "BBB",
+        "exit_date": null,
+        "exit_price": null
+      }
+    ],
+    "final_equity": 100929.09
+  }
+}

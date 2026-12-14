@@ -1,0 +1,12 @@
+{
+  "tolerance": 0.005,
+  "checks": {
+    "trades": [
+      {
+        "symbol": "ABC",
+        "qty": 60
+      }
+    ],
+    "final_equity": 100600
+  }
+}

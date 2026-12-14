@@ -1,0 +1,11 @@
+{
+  "tolerance": 0.005,
+  "checks": {
+    "trades": [
+      {
+        "symbol": "DEAD"
+      }
+    ],
+    "final_equity": 100010
+  }
+}
