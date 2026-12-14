@@ -12,7 +12,7 @@ The runner uses the Python strategy API with `core="rust_only"` and runs one bac
 
 ## What the adapter does
 
-- Keys ticker reuse bars by permanent ID, builds a dated membership column, and attaches split ratios and dividends to their effective bars. It passes the effective delisting date as metadata. PhotonTest's delisting metadata has no separate cash settlement field.
+- Keys ticker reuse bars by permanent ID, builds a dated membership column, and attaches split ratios and dividends to their effective bars. It passes the effective delisting date and the cash paid per share as instrument metadata.
 - Uses ordinary PhotonTest strategy expressions for signals, ranking, orders and fees. It sets each case's fill and sizing conventions where the API offers them.
 - Passes every holiday-case row and sets PhotonTest's calendar to NYSE. For the intraday case, it presents every timestamp in New York time and gives PhotonTest the entry and exit rules in `BarTime`. Trade times are exported in UTC.
 - Uses the engine's full-window mode in the two moving-average cases.
@@ -22,4 +22,4 @@ The runner uses the Python strategy API with `core="rust_only"` and runs one bac
 - Checks the account's reported net exposure and compares the reported strategy and account profits for case 22.
 - Uses the score checker after the runs. Case expectations supply no inputs to PhotonTest.
 
-The [score report](../../SCORES.md) records the dated run and shows how to reproduce both failures.
+The [score report](../../SCORES.md) records the dated run.

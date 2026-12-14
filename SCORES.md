@@ -1,12 +1,11 @@
 # PhotonTest score
 
-**25/25 PASS** on 2026-12-14. PhotonTest 0.10.2, source branch `fix/torture-test-bugs` at commit
-`383af6cfab`. The installed Rust build matched the checked-out Rust source, with build ID
-`486d07445dfa436e`. PhotonTest's install check and both shipped reference checks passed.
+**25/25 PASS** on 2026-12-15 with PhotonTest 0.10.2, the public source release, on the Rust core.
+The installed Rust build matched the source. PhotonTest's install check and both shipped reference
+checks passed.
 
-The first run that day scored 23/25 at commit `2efa7c241f5360daf4adb194833f72d2446e7f80`. Cases 06
-and 08 failed. The fix branch adds a delisting cash value input and drops off-calendar daily rows
-when an exchange calendar is set.
+An earlier run on 2026-12-14 scored 23/25: cases 06 and 08 failed. PhotonTest then added a delisting
+cash value input and drops off-calendar daily rows when an exchange calendar is set.
 
 A pass means PhotonTest produced the answer from the case inputs plus the listed preparation.
 
