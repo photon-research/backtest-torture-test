@@ -14,6 +14,11 @@ January 9: the 14:30 bar closes at $98, below January 8's $100. Buy at **15:30 U
 
 January 10: the 14:30 bar closes at $97, above January 9's $95. No trade.
 
+January 11: the 14:30 bar closes at $104, above January 10's $103. No trade.
+
 Final equity is $100,000 + 10 × ($96 − $98) = **$99,980**.
 
-A backtester that already reads today's own close in the morning does the opposite. It skips January 9 ($98 is above that day's $95 close), buys January 10 at $97 ($103 is still to come), sells at $102 and reports $100,050.
+Two ways to see the future here give other answers:
+
+- Today's final close stands in for yesterday's. January 9 is skipped and January 10 is bought at $97, because its $103 close is already known. Final equity is $100,050.
+- Today's final close stands in for the 14:30 close. January 11 is bought at $104, because its $99 close is already known. Final equity is $99,940.
