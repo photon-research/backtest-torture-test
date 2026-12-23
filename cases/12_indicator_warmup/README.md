@@ -1,6 +1,6 @@
 # 12 · Indicator warmup
 
-A five-bar moving average is undefined until five physical bars exist.
+A five-bar moving average is undefined until five bars exist.
 
 ## Rule
 

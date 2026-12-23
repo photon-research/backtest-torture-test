@@ -1,4 +1,4 @@
-# 25 · Dst intraday session
+# 25 · DST intraday session
 
 The bar times are stored in UTC across the March 2024 US daylight-saving change.
 

@@ -1,4 +1,4 @@
-# 09 · Bad ohlc bar
+# 09 · Bad OHLC bar
 
 A vendor reports a close above the high on January 9.
 
