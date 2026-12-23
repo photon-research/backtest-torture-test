@@ -88,9 +88,10 @@ def main():
     with tempfile.TemporaryDirectory(prefix="photontest-") as work:
         venv.create(work, with_pip=True)
         python = str(Path(work) / ("Scripts/python.exe" if os.name == "nt" else "bin/python"))
-        subprocess.run([python, "-m", "pip", "install", "-q", f"photontest=={args.version}"], check=True)
-        if sys.version_info >= (3, 12):
-            subprocess.run([python, "-m", "pip", "install", "-q", "photon-rust-core"], check=True)
+        packages = [f"photontest=={args.version}"] + (["photon-rust-core"] if sys.version_info >= (3, 12) else [])
+        # Only PyPI, whatever this computer's pip settings say.
+        subprocess.run([python, "-m", "pip", "--isolated", "install", "-q", "--index-url", "https://pypi.org/simple",
+                        *packages], check=True)
         without_size_folder = Path(work) / "without-size"
         for case in INTRADAY:
             run(python, without_size_folder, "--omit-bar-size", "--case", case)
@@ -100,6 +101,8 @@ def main():
         without_size = {name: failures for name, failures in score_directory(without_size_folder).items()
                         if name[:2] in INTRADAY}
     scores = score_directory(results)
+    for failures in (*scores.values(), *without_size.values()):
+        failures[:] = [failure.replace("missing result file", "the run stopped with an error") for failure in failures]
     (args.out / "SCORES.md").write_text(scores_page(args.version, scores, paths, without_size), encoding="utf-8")
     print(f"wrote {args.out / 'SCORES.md'}")
 

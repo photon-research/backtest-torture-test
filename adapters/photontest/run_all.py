@@ -150,7 +150,8 @@ def case_strategy(name, instruments, sessions=None):
         # A start-labeled hour completes at the next hour's open.
         return strategy(entry="BarTime == 830", exit="BarTime == 930", exit_time="next_open", qty=10), INTRADAY
     if name == "daily_on_intraday":
-        return strategy(entry="BarTime == 930 and C < Daily(C)", exit="BarTime == 1430",
+        # Hour is the hour the bar ends in: 10 for the 09:30 bar, 15 for the 14:30 bar.
+        return strategy(entry="Hour == 10 and C < Extern(~Daily, C)", exit="Hour == 15",
                         exit_time="next_open", qty=10), INTRADAY
     if name == "stop_before_entry":
         return strategy(entry=JAN_9, entry_time="this_close", exit_stop="95"), {}

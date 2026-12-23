@@ -30,7 +30,7 @@ The runner uses the Python strategy API and runs one backtest at a time. PhotonT
 
 - Keys ticker reuse bars by permanent ID, builds a dated membership column, and attaches split ratios and dividends to their effective bars. It passes the effective delisting date and the cash paid per share as instrument metadata.
 - Uses ordinary PhotonTest strategy expressions for signals, ranking, orders and fees. It sets each case's fill and sizing conventions where the API offers them.
-- Passes every holiday-case row and sets PhotonTest's calendar to NYSE. For cases 25 and 26 it presents every timestamp in New York time and gives PhotonTest the entry and exit times in `BarTime`. Case 26 reads the last completed day's close with `Daily(C)`. Case 28 passes the two sessions of `sessions.csv` as a named session, in UTC. Trade times are exported in UTC.
+- Passes every holiday-case row and sets PhotonTest's calendar to NYSE. For cases 25 and 26 it presents every timestamp in New York time and gives PhotonTest the entry and exit times in `BarTime`. Case 26 finds its morning bar with `Hour` and reads the last completed day's close with `Extern(~Daily, C)`. Case 28 passes the two sessions of `sessions.csv` as a named session, in UTC. Trade times are exported in UTC.
 - Uses the engine's full-window mode in the two moving-average cases.
 - Converts post-split quantities and entry prices in the engine's trade export back to entry-date share units. The reported equity and exit fills come directly from the engine.
 - Converts ACT/365 annual rates into the engine's ACT/365.25 units by multiplying the annual rate by 365.25 / 365. This preserves the daily rate.
