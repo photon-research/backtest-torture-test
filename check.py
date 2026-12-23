@@ -12,7 +12,7 @@ TRADE_FIELDS = {"symbol", "side", "qty", "entry_date", "entry_price", "exit_date
 
 
 def read_json(path):
-    return json.loads(path.read_text(encoding="utf-8"))
+    return json.loads(path.read_text(encoding="utf-8-sig"))
 
 
 def finite_number(value):
