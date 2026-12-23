@@ -21,12 +21,12 @@ Write my-results/<case-folder-name>.json for each run using this shape:
 The values above are just an example. Use a positive entry quantity for either
 side. Use both exit fields as null for an open position. Use an empty list when
 there are no trades. Use UTC timestamps ending in Z for the intraday cases
-(25, 26 and 28).
-Include required flags only when supported by the run.
+(25, 26 and 28). Include required flags only when supported by the run.
 
 If the engine cannot run a case, record the reason in your report and leave
 that result file absent. Do not calculate replacement fills or equity by hand.
 When all cases have been attempted, run python3 check.py my-results (on Windows:
-py check.py my-results). Report the score, any unsupported cases, and the simplest way to
-reproduce each failure. Leave the cases, expected answers, and checker intact.
+py check.py my-results). Report the score, any unsupported cases, and the
+simplest way to reproduce each failure. Leave the cases, expected answers, and
+checker intact.
 ```

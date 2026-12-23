@@ -8,4 +8,4 @@ Only look for entries in 2024. Once a company's own five closes exist, buy 10 sh
 
 ## Hand calculation
 
-January 8–11, 2024 supply only one to four closes for XYZ_NEW. On January 12 the average is (20 + 21 + 22 + 23 + 24) ÷ 5 = $22. Its $24 close signals a buy on **January 16** at $25. Sell at $27. Final equity is $100,000 + 10 × ($27 − $25) = **$100,020**.
+January 8 to 11, 2024 supply only one to four closes for XYZ_NEW. On January 12 the average is (20 + 21 + 22 + 23 + 24) ÷ 5 = $22. Its $24 close signals a buy on **January 16** at $25. Sell at $27. Final equity is $100,000 + 10 × ($27 − $25) = **$100,020**.
