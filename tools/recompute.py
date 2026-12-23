@@ -194,7 +194,7 @@ def buy_in_turn(case, wanted):
     return result(trades)
 
 
-def case_18(c): return buy_in_turn(c, lambda data: {"AAA": 700, "BBB": 700})
+def case_18(c): return buy_in_turn(c, lambda data: {"BBB": 700, "AAA": 700})
 
 
 def case_19(c):
@@ -214,7 +214,7 @@ def case_20(c):
 
 
 def case_21(c):
-    return buy_in_turn(c, lambda data: {s: 0.6 * START // data[s]["2024-01-08"]["close"] for s in ("AAA", "BBB")})
+    return buy_in_turn(c, lambda data: {s: 0.6 * START // data[s]["2024-01-08"]["close"] for s in ("BBB", "AAA")})
 
 
 def case_22(c):
@@ -298,10 +298,11 @@ def main():
         raise SystemExit("usage: python tools/recompute.py FOLDER")
     folder = Path(sys.argv[1])
     folder.mkdir(parents=True, exist_ok=True)
-    for path in sorted(CASES.iterdir()):
+    folders = sorted(path.parent for path in CASES.glob("*/data"))
+    for path in folders:
         answer = globals()[f"case_{path.name[:2]}"](path.name)
         (folder / f"{path.name}.json").write_text(json.dumps(answer, indent=2) + "\n", encoding="utf-8")
-    print(f"wrote {len(list(CASES.iterdir()))} results to {folder}")
+    print(f"wrote {len(folders)} results to {folder}")
 
 
 if __name__ == "__main__":

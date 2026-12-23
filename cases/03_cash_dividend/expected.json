@@ -7,6 +7,7 @@
         "side": "long",
         "qty": 100,
         "entry_date": "2024-01-08",
+        "entry_price": 50,
         "exit_date": "2024-01-12"
       }
     ],

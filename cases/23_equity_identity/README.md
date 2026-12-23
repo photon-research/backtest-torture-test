@@ -4,7 +4,7 @@ One position is sold, one stays open, and cash moves through three other channel
 
 ## Rule
 
-At the January 9 open buy 100 AAA shares and 50 BBB shares. AAA earns the January 10 dividend and is sold at the January 11 close. Keep BBB open and mark it at the January 12 close. Each filled order costs $2. Each morning after January 8, credit interest on prior-close cash at 3.65% per year divided by 365. Reinvest the cash interest and keep full precision until the final cent. Report BBB with null exit fields.
+At the January 9 open buy 100 AAA shares and 50 BBB shares. Credit AAA's dividend to cash on January 10, its ex-date. Sell AAA at the January 11 close. Keep BBB open and mark it at the January 12 close. Each filled order costs $2. Each morning after January 8, credit interest on prior-close cash at 3.65% per year divided by 365. Reinvest the cash interest and keep full precision until the final cent. Report BBB with null exit fields.
 
 ## Hand calculation
 

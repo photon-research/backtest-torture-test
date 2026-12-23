@@ -4,11 +4,11 @@
     "trades": [
       {
         "symbol": "AAA",
-        "qty": 700
+        "qty": 250
       },
       {
         "symbol": "BBB",
-        "qty": 250
+        "qty": 700
       }
     ],
     "final_equity": 102150

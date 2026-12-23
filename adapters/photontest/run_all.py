@@ -121,7 +121,7 @@ def case_strategy(name, instruments, sessions=None):
     if name == "stop_and_target_same_bar":
         return strategy(exit="0", exit_stop="95", exit_limit="105"), {"ambiguity_mode": "stop"}
     if name == "insufficient_cash":
-        return strategy(qty=700, setup_score="If(Symbol == AAA, 2, 1)", max_positions=2, reduce=True), {
+        return strategy(qty=700, setup_score="If(Symbol == BBB, 2, 1)", max_positions=2, reduce=True), {
             "selector_mode": "realtest"}
     if name == "costs_both_sides":
         return strategy(qty=30, commission="Max(1, 0.02 * Shares)"), {
@@ -131,8 +131,8 @@ def case_strategy(name, instruments, sessions=None):
             "max_volume_participation": 0.10, "volume_overflow": "truncate"}
     if name == "shared_cash_two_strategies":
         return [
-            strategy(name="A", symbols=["AAA"], qty_type="percent", qty=0.60, reduce=True),
-            strategy(name="B", symbols=["BBB"], qty_type="percent", qty=0.60, reduce=True),
+            strategy(name="First", symbols=["BBB"], qty_type="percent", qty=0.60, reduce=True),
+            strategy(name="Second", symbols=["AAA"], qty_type="percent", qty=0.60, reduce=True),
         ], {"selector_mode": "realtest", "shared_cash": True}
     if name == "opposite_signals_net":
         return [strategy(name="A"), strategy(name="B", side="short")], {
