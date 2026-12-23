@@ -1,4 +1,4 @@
-"""Run the synthetic cases with PhotonTest's Rust core, one at a time."""
+"""Run the synthetic cases with PhotonTest, one at a time."""
 
 import argparse
 import json
@@ -19,6 +19,9 @@ from check import print_scores, score_directory, trade_order
 INITIAL_CAPITAL = 100_000
 ACTIONS = {"corporate_action_policy": "raw_with_separate_actions", "adjustment_policy": "raw"}
 FULL_WINDOW = {"use_available_bars": False}
+INTRADAY = {"bar_label": "start", "calendar": "NYSE"}
+INTRADAY_CASES = {"dst_intraday_session", "daily_on_intraday", "limit_in_the_break"}
+BAR_SIZE = "1h"
 
 
 def setup_for(date):
@@ -47,7 +50,7 @@ def config(name, files):
     frame = pd.read_csv(files / "bars.csv").rename(columns={
         "open": "O", "high": "H", "low": "L", "close": "C", "volume": "V",
     })
-    intraday = name == "dst_intraday_session"
+    intraday = name in INTRADAY_CASES
     frame["date"] = pd.to_datetime(frame["date"], utc=intraday)
     aliases = {}
     instruments = {}
@@ -71,7 +74,7 @@ def config(name, files):
             for row in delistings.itertuples(index=False)
         }
 
-    if intraday:
+    if intraday and name != "limit_in_the_break":
         # BarTime reads the index's wall clock. Keep all bars and their original instants.
         frame["date"] = frame["date"].dt.tz_convert("America/New_York")
     frame = frame.set_index(["date", "symbol"]).sort_index()
@@ -84,7 +87,7 @@ def config(name, files):
     return frame, aliases, instruments
 
 
-def case_strategy(name, instruments):
+def case_strategy(name, instruments, sessions=None):
     if name in {"forward_split", "reverse_split", "cash_dividend", "short_pays_dividend"}:
         side = "short" if name == "short_pays_dividend" else "long"
         return strategy(entry=JAN_5, exit=JAN_12, side=side), ACTIONS
@@ -145,8 +148,19 @@ def case_strategy(name, instruments):
             "account_interest_model": "balances_v1", "short_borrow_interest_rate_annual": act_365(0.05)}
     if name == "dst_intraday_session":
         # A start-labeled hour completes at the next hour's open.
-        return strategy(entry="BarTime == 830", exit="BarTime == 930", exit_time="next_open", qty=10), {
-            "timeframe": "1h", "bar_label": "start", "calendar": "NYSE"}
+        return strategy(entry="BarTime == 830", exit="BarTime == 930", exit_time="next_open", qty=10), INTRADAY
+    if name == "daily_on_intraday":
+        return strategy(entry="BarTime == 930 and C < Daily(C)", exit="BarTime == 1430",
+                        exit_time="next_open", qty=10), INTRADAY
+    if name == "stop_before_entry":
+        return strategy(entry=JAN_9, entry_time="this_close", exit_stop="95"), {}
+    if name == "limit_in_the_break":
+        # With a named session, BarTime is the bar's end. The order rests from the last bar of January 8
+        # and the sale is decided at the last bar of January 9.
+        hours = ", ".join(f"{row.open_utc} - {row.close_utc}" for row in sessions.itertuples(index=False))
+        return strategy(entry=f"({JAN_8}) and BarTime == 1400", entry_time="intraday", entry_limit="95",
+                        entry_order_tif="day", session="split", exit=f"({JAN_9}) and BarTime == 1400",
+                        exit_time="next_open"), {"bar_label": "start", "sessions": {"split": hours}}
     raise ValueError(f"Unknown case {name}")
 
 
@@ -158,8 +172,6 @@ def act_365(rate):
 def run_photon(strategies, frame, options):
     run = pt.run_backtest_advanced_fast(strategies, frame, initial_capital=INITIAL_CAPITAL, options=options)
     rows = run if isinstance(run, list) else [run]
-    if any(row.get("core_path") != "rust" for row in rows):
-        raise RuntimeError("PhotonTest did not report core_path=rust")
     return rows[:-1] if len(rows) > 1 else rows, rows[-1]
 
 
@@ -208,11 +220,16 @@ def netting_flags(rows, account):
     return flags
 
 
-def run_case(case):
+def run_case(case, omit_bar_size=False):
     name = case.name.split("_", 1)[1]
     frame, aliases, instruments = config(name, case / "data")
-    strategies, extra = case_strategy(name, instruments)
-    options = {"core": "rust_only", "qty_round_step": 1.0, "data_validation_mode": "strict", **extra}
+    sessions = pd.read_csv(case / "data/sessions.csv") if name == "limit_in_the_break" else None
+    strategies, extra = case_strategy(name, instruments, sessions)
+    options = {"qty_round_step": 1.0, "data_validation_mode": "strict", **extra}
+    intraday = name in INTRADAY_CASES
+    if intraday and not omit_bar_size:
+        # The option names the test's bar size. Daily formulas read it from the frame.
+        options["timeframe"] = frame.attrs["timeframe"] = BAR_SIZE
     flags = []
     try:
         rows, account = run_photon(strategies, frame, options)
@@ -222,7 +239,6 @@ def run_case(case):
         # The engine's input check stopped the run before any activity.
         return {"trades": [], "final_equity": INITIAL_CAPITAL, "flags": ["bad_data_detected"]}, "validation"
 
-    intraday = name == "dst_intraday_session"
     closed = [(row, trade) for row in rows for trade in row["trades"]]
     trades = [export_trade(trade, row["bar_dates"], aliases, intraday, split_ratios=frame.get("split_ratio"))
               for row, trade in closed]
@@ -237,12 +253,15 @@ def run_case(case):
     if name == "opposite_signals_net":
         flags = netting_flags(rows, account)
     trades.sort(key=trade_order)
-    return {"trades": trades, "final_equity": account["final_equity"], "flags": flags}, "rust"
+    return {"trades": trades, "final_equity": account["final_equity"], "flags": flags}, account["core_path"]
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--case", help="run just this case number or its full folder name")
+    parser.add_argument("--results", type=Path, default=ROOT / "results", help="directory for the result files")
+    parser.add_argument("--omit-bar-size", action="store_true",
+                        help="do not tell PhotonTest the bar size in the intraday cases")
     parser.add_argument("--photon-source", type=Path, help="PhotonTest source checkout")
     args = parser.parse_args()
     cases = sorted(path.parent for path in (ROOT / "cases").glob("*/expected.json"))
@@ -269,15 +288,15 @@ def main():
     except ImportError as error:
         parser.error(f"PhotonTest and its dependencies are required ({error})")
 
-    results = ROOT / "results"
-    results.mkdir(exist_ok=True)
+    results = args.results.resolve()
+    results.mkdir(parents=True, exist_ok=True)
     outcomes = {}
     for case in cases:
         target = results / f"{case.name}.json"
         target.unlink(missing_ok=True)
         try:
             with warnings.catch_warnings(record=True) as messages:
-                outcome, core = run_case(case)
+                outcome, core = run_case(case, args.omit_bar_size)
             target.write_text(json.dumps(outcome, indent=2, allow_nan=False) + "\n", encoding="utf-8")
             notes = list(dict.fromkeys(str(message.message) for message in messages))
             outcomes[case.name] = {"core": core, "warnings": notes}

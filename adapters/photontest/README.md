@@ -1,20 +1,36 @@
 # Run the cases with PhotonTest
 
-From the repository root, run:
+PhotonTest needs Python 3.12 or newer for its Rust engine. From the repository root on Linux or macOS:
 
 ```sh
-python3 adapters/photontest/run_all.py
+python3 -m venv .venv
+.venv/bin/pip install photontest photon-rust-core
+.venv/bin/python adapters/photontest/run_all.py --results my-results
 ```
 
-The runner uses PhotonTest and pandas from your current Python environment. To use a PhotonTest source checkout instead, pass `--photon-source /path/to/photontest`; the runner then re-launches with that checkout's `.venv/bin/python`. Install and check PhotonTest using its own instructions first.
+On Windows:
 
-The runner uses the Python strategy API with `core="rust_only"` and runs one backtest at a time. It checks the core reported by each run. It writes and replaces the selected files in `results/`, then prints the score. A rejected or unsupported run counts as a failure, except where a case calls for rejecting invalid data before any trade. Use `--case 06`, for example, to run only one case. Diagnostics go in `.photon-work/run-status.json`.
+```powershell
+py -m venv .venv
+.venv\Scripts\python -m pip install photontest photon-rust-core
+.venv\Scripts\python adapters/photontest/run_all.py --results my-results
+```
+
+To use a PhotonTest source checkout instead, pass `--photon-source /path/to/photontest`. The runner then starts again with that checkout's `.venv/bin/python`.
+
+The runner uses the Python strategy API and runs one backtest at a time. PhotonTest picks its engine by itself: Rust, or Python for a case Rust does not take. The runner prints which one ran. The first Python run compiles for a few minutes. A rejected or unsupported run counts as a failure, except in case 09, where rejecting the bad data is one of the right answers. Diagnostics go in `.photon-work/run-status.json`.
+
+- `--results FOLDER` says where the result files go. Without it they replace the files in `results/`.
+- `--case 06` runs one case.
+- `--omit-bar-size` does not tell PhotonTest that the bars of cases 25, 26 and 28 are hourly. A user can forget that too.
+
+`python3 adapters/photontest/score_release.py VERSION` installs one release from PyPI in a temporary folder, runs everything and writes `results/` and `SCORES.md`.
 
 ## What the adapter does
 
 - Keys ticker reuse bars by permanent ID, builds a dated membership column, and attaches split ratios and dividends to their effective bars. It passes the effective delisting date and the cash paid per share as instrument metadata.
 - Uses ordinary PhotonTest strategy expressions for signals, ranking, orders and fees. It sets each case's fill and sizing conventions where the API offers them.
-- Passes every holiday-case row and sets PhotonTest's calendar to NYSE. For the intraday case, it presents every timestamp in New York time and gives PhotonTest the entry and exit rules in `BarTime`. Trade times are exported in UTC.
+- Passes every holiday-case row and sets PhotonTest's calendar to NYSE. For cases 25 and 26 it presents every timestamp in New York time and gives PhotonTest the entry and exit times in `BarTime`. Case 26 reads the last completed day's close with `Daily(C)`. Case 28 passes the two sessions of `sessions.csv` as a named session, in UTC. Trade times are exported in UTC.
 - Uses the engine's full-window mode in the two moving-average cases.
 - Converts post-split quantities and entry prices in the engine's trade export back to entry-date share units. The reported equity and exit fills come directly from the engine.
 - Converts ACT/365 annual rates into the engine's ACT/365.25 units by multiplying the annual rate by 365.25 / 365. This preserves the daily rate.

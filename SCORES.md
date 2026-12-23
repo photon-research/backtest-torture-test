@@ -1,5 +1,7 @@
 # PhotonTest score
 
+This run covers cases 01 to 25. Cases 26, 27 and 28 were added later. So were new prices in cases 07 and 25, on bars the right answer does not use.
+
 **25/25 PASS** on 2026-12-15 with PhotonTest 0.10.2, the public source release, on the Rust core.
 The installed Rust build matched the source. PhotonTest's install check and both shipped reference
 checks passed.
