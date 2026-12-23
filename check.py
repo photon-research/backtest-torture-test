@@ -61,12 +61,12 @@ def result_error(result):
         if not finite_number(qty) or qty <= 0 or int(qty) != qty:
             return f"trade {index} needs a positive whole-share qty"
         if not valid_date(trade["entry_date"]) or not finite_number(trade["entry_price"]):
-            return f"trade {index} needs an ISO entry_date and a finite entry_price"
+            return f"trade {index} needs entry_date as YYYY-MM-DD or YYYY-MM-DDTHH:MM:SSZ and a finite entry_price"
         exit_date, exit_price = trade["exit_date"], trade["exit_price"]
         if exit_date is None and exit_price is None:
             continue
         if not valid_date(exit_date) or not finite_number(exit_price) or exit_date < trade["entry_date"]:
-            return f"trade {index} needs valid exit fields or two nulls for an open position"
+            return f"trade {index} needs exit_date in the same format, not before entry_date, and a finite exit_price, or two nulls for an open position"
     return None
 
 

@@ -30,11 +30,13 @@ ADAPTER_DOES = {
     "05": "Keys bars by permanent ID and restores tickers for export",
     "06": "Passes the delisting date and cash value and exports open lots",
     "07": "Builds the dated membership column",
+    "08": "Sets PhotonTest's NYSE calendar in place of calendar.csv",
+    "11": "Sets PhotonTest's NYSE calendar",
     "22": "Checks reported exposure and reconciles reported profits",
     "23": "Attaches dividends, converts the interest rate and exports open lots",
     "24": "Converts the borrow rate to engine units",
-    "25": "Presents every bar time in New York time and exports in UTC",
-    "26": "Presents every bar time in New York time and exports in UTC",
+    "25": "Sets PhotonTest's NYSE calendar, presents every bar time in New York time and exports in UTC",
+    "26": "Sets PhotonTest's NYSE calendar, presents every bar time in New York time and exports in UTC",
     "28": "Passes the two sessions",
 }
 NOTES = """## Failures of earlier versions

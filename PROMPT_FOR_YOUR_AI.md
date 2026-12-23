@@ -9,8 +9,9 @@ Read the shared rules in README.md. For each folder under cases/, read its
 scenario and exact rule, then run my backtester using only that case's CSV data.
 Use the README rules to configure the run. Use the engine's actual fills,
 balances, and diagnostics for the answers. Keep any input conversion and
-strategy code reproducible. Do not copy answers from expected.json or from the
-hand calculations in the case README, and do not use tools/recompute.py.
+strategy code reproducible. Do not open expected.json, example-results/,
+results/, SCORES.md or tools/recompute.py, and do not copy answers from the
+hand calculations in the case README.
 
 Write my-results/<case-folder-name>.json for each run using this shape:
 {"trades":[{"symbol":"ABC","side":"long","qty":10,

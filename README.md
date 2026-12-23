@@ -1,6 +1,6 @@
 # Backtester torture test
 
-28 tiny backtests with hand-calculated answers. Run them on any backtester to see which ones it gets wrong: splits, dividends, look-ahead, stops, limits, cash and costs.
+28 tiny backtests with the right answer worked out by hand. Run them on your backtester and see which ones it gets wrong. They cover splits, dividends, look-ahead, stops, limits, cash and costs.
 
 Most cases have fewer than 20 rows of made-up prices, one exact rule and one right answer. On a real strategy these mistakes hide inside a nice equity curve. Here a mistake changes the trade or the final equity.
 
@@ -67,7 +67,7 @@ The checker prints one line per case, what was expected and what it got, and the
 | [19](cases/19_costs_both_sides/) | Costs are charged on one side only |
 | [20](cases/20_partial_volume_cap/) | A large order fills on tiny volume |
 | [21](cases/21_shared_cash_two_strategies/) | Two strategies each spend the whole account |
-| [22](cases/22_opposite_signals_net/) | A long and a short in one stock confuse the account |
+| [22](cases/22_opposite_signals_net/) | Two strategies hold opposite sides of one stock, and one of the trades is lost |
 | [23](cases/23_equity_identity/) | Cash, dividends, costs and interest do not add up |
 | [24](cases/24_short_borrow_fee/) | Borrow is not charged on weekends |
 | [25](cases/25_dst_intraday_session/) | The open moves by an hour when the clocks change |
@@ -126,4 +126,5 @@ This is an example of a single closed trade. Write actual engine results for eac
 
 - [PhotonTest's score](SCORES.md) and [its adapter](adapters/photontest/README.md) are a worked example. Its result files are in `results/`.
 - [How to send a new case](CONTRIBUTING.md). A bug that cost you money makes a good one.
+- Ran it on another backtester? Open an issue with its name, its version and the checker's output.
 - Data, checker and adapter use the [MIT license](LICENSE).
