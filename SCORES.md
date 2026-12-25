@@ -1,8 +1,8 @@
 # PhotonTest score
 
-**28/28 PASS** on 2026-12-25 with PhotonTest 0.11.0.post1 from PyPI.
+**28/28 PASS** on 2026-12-25 with PhotonTest 0.12.0 from PyPI.
 
-A pass means PhotonTest produced the answer from the case inputs plus the listed preparation. `python3 adapters/photontest/score_release.py 0.11.0.post1` repeats the run.
+A pass means PhotonTest produced the answer from the case inputs plus the listed preparation. `python3 adapters/photontest/score_release.py 0.12.0` repeats the run.
 
 | Case | Score | Engine | Adapter does | Failure |
 | --- | --- | --- | --- | --- |
@@ -52,7 +52,7 @@ The three intraday cases were also run without telling PhotonTest the bar size:
 - **09 · Bad OHLC bar.** PhotonTest rejects the input before the run. The adapter reports that rejection as the bad-data flag.
 - **20 · Partial volume cap.** The prior bar and the fill bar both have a volume of 600, so either convention caps the order at 60 shares.
 - **25, 26 and 28.** The adapter tells PhotonTest that the bars are hourly and labeled with their start.
-- **Python 3.10 and 3.11.** The score is for Python 3.12 and newer, where PhotonTest has its Rust engine. On Python 3.11 PhotonTest 0.11.0.post1 passed 3 of 28 on 2026-12-25. Its slower Python engine does not know `Year` and `Month`, which the adapter uses to pick dates, and stops with an error. That engine also ignores the cash paid for a delisted stock (case 06).
+- **Python 3.10 and 3.11.** PhotonTest 0.11.0.post1 passed 3 of 28 on Python 3.11 on 2026-12-25. Its Rust engine needed Python 3.12, and the slower Python engine did not know `Year` and `Month`, which the adapter uses to pick dates. From 0.12.0 on the Rust engine runs on Python 3.10 and newer.
 
 The [adapter guide](adapters/photontest/README.md) describes the input conversions and trade export.
 

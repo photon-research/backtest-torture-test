@@ -1,6 +1,6 @@
 # Run the cases with PhotonTest
 
-PhotonTest needs Python 3.12 or newer for its Rust engine. From the repository root on Linux or macOS:
+PhotonTest needs Python 3.10 or newer. From the repository root on Linux or macOS:
 
 ```sh
 python3 -m venv .venv
@@ -18,7 +18,7 @@ py -m venv .venv
 
 To use a PhotonTest source checkout instead, pass `--photon-source /path/to/photontest`. The runner then starts again with that checkout's `.venv/bin/python`.
 
-The runner uses the Python strategy API and runs one backtest at a time. PhotonTest picks its engine by itself: Rust, or Python for a case Rust does not take. The runner prints which one ran. The first Python run compiles for a few minutes. A rejected or unsupported run counts as a failure, except in case 09, where rejecting the bad data is one of the right answers. Diagnostics go in `.photon-work/run-status.json`.
+The runner uses the Python strategy API and runs one backtest at a time. PhotonTest picks its engine by itself: Rust, or Python for a case Rust does not take. The runner prints which one ran. A rejected or unsupported run counts as a failure, except in case 09, where rejecting the bad data is one of the right answers. Diagnostics go in `.photon-work/run-status.json`.
 
 - `--results FOLDER` says where the result files go. Without it they replace the files in `results/`.
 - `--case 06` runs one case.

@@ -50,7 +50,7 @@ NOTES = """## Failures of earlier versions
 - **09 · Bad OHLC bar.** PhotonTest rejects the input before the run. The adapter reports that rejection as the bad-data flag.
 - **20 · Partial volume cap.** The prior bar and the fill bar both have a volume of 600, so either convention caps the order at 60 shares.
 - **25, 26 and 28.** The adapter tells PhotonTest that the bars are hourly and labeled with their start.
-- **Python 3.10 and 3.11.** The score is for Python 3.12 and newer, where PhotonTest has its Rust engine. On Python 3.11 PhotonTest 0.11.0.post1 passed 3 of 28 on 2026-12-25. Its slower Python engine does not know `Year` and `Month`, which the adapter uses to pick dates, and stops with an error. That engine also ignores the cash paid for a delisted stock (case 06).
+- **Python 3.10 and 3.11.** PhotonTest 0.11.0.post1 passed 3 of 28 on Python 3.11 on 2026-12-25. Its Rust engine needed Python 3.12, and the slower Python engine did not know `Year` and `Month`, which the adapter uses to pick dates. From 0.12.0 on the Rust engine runs on Python 3.10 and newer.
 
 The [adapter guide](adapters/photontest/README.md) describes the input conversions and trade export.
 """
@@ -91,7 +91,7 @@ def main():
     with tempfile.TemporaryDirectory(prefix="photontest-") as work:
         venv.create(work, with_pip=True)
         python = str(Path(work) / ("Scripts/python.exe" if os.name == "nt" else "bin/python"))
-        packages = [f"photontest=={args.version}"] + (["photon-rust-core"] if sys.version_info >= (3, 12) else [])
+        packages = [f"photontest=={args.version}"] + ["photon-rust-core"]
         # Only PyPI, whatever this computer's pip settings say.
         subprocess.run([python, "-m", "pip", "--isolated", "install", "-q", "--index-url", "https://pypi.org/simple",
                         *packages], check=True)
