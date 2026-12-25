@@ -3,20 +3,20 @@
     {
       "symbol": "AAA",
       "side": "long",
-      "qty": 600.0,
-      "entry_date": "2024-01-09",
-      "entry_price": 100.0,
-      "exit_date": "2024-01-11",
-      "exit_price": 103.0
-    },
-    {
-      "symbol": "BBB",
-      "side": "long",
       "qty": 400.0,
       "entry_date": "2024-01-09",
       "entry_price": 100.0,
       "exit_date": "2024-01-11",
       "exit_price": 98.0
+    },
+    {
+      "symbol": "BBB",
+      "side": "long",
+      "qty": 600.0,
+      "entry_date": "2024-01-09",
+      "entry_price": 100.0,
+      "exit_date": "2024-01-11",
+      "exit_price": 103.0
     }
   ],
   "final_equity": 101000.0,

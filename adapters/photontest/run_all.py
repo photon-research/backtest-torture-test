@@ -148,7 +148,8 @@ def case_strategy(name, instruments, sessions=None):
             "account_interest_model": "balances_v1", "short_borrow_interest_rate_annual": act_365(0.05)}
     if name == "dst_intraday_session":
         # A start-labeled hour completes at the next hour's open.
-        return strategy(entry="BarTime == 830", exit="BarTime == 930", exit_time="next_open", qty=10), INTRADAY
+        # From PhotonTest 0.11.0 on, BarTime is the end of the bar: 930 is the bar that opens at 08:30.
+        return strategy(entry="BarTime == 930", exit="BarTime == 1030", exit_time="next_open", qty=10), INTRADAY
     if name == "daily_on_intraday":
         # Hour is the hour the bar ends in: 10 for the 09:30 bar, 15 for the 14:30 bar.
         return strategy(entry="Hour == 10 and C < Extern(~Daily, C)", exit="Hour == 15",
