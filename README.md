@@ -1,5 +1,7 @@
 # Backtester torture test
 
+<p align="center"><img src="assets/card.png" alt="Case 10 of 28: buy 10 shares at the next open. Right answer $100,040, one bar too early $100,140." width="760"></p>
+
 28 tiny backtests with the right answer worked out by hand. Run them on your backtester and see which ones it gets wrong. They cover splits, dividends, look-ahead, stops, limits, cash and costs.
 
 Most cases have fewer than 20 rows of made-up prices, one exact rule and one right answer. On a real strategy these mistakes hide inside a nice equity curve. Here a mistake changes the trade or the final equity.
@@ -128,3 +130,5 @@ This is an example of a single closed trade. Write actual engine results for eac
 - [How to send a new case](CONTRIBUTING.md). A bug that cost you money makes a good one.
 - Ran it on another backtester? Open an issue with its name, its version and the checker's output.
 - Data, checker and adapter use the [MIT license](LICENSE).
+
+By [Photon Research](https://photonresearch.dev), the maker of [PhotonTest](https://photonresearch.dev/photontest), a free and open-source backtester for whole portfolios.
