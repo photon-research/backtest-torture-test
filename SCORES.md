@@ -1,8 +1,8 @@
 # PhotonTest score
 
-**28/28 PASS** on 2026-12-25 with PhotonTest 0.12.0 from PyPI.
+**28/28 PASS** on 2026-12-26 with PhotonTest 0.12.2 from PyPI.
 
-A pass means PhotonTest produced the answer from the case inputs plus the listed preparation. `python3 adapters/photontest/score_release.py 0.12.0` repeats the run.
+A pass means PhotonTest produced the answer from the case inputs plus the listed preparation. `python3 adapters/photontest/score_release.py 0.12.2` repeats the run.
 
 | Case | Score | Engine | Adapter does | Failure |
 | --- | --- | --- | --- | --- |
