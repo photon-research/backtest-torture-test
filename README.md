@@ -6,6 +6,8 @@
 
 Most cases have fewer than 20 rows of made-up prices, one exact rule and one right answer. On a real strategy these mistakes hide inside a nice equity curve. Here a mistake changes the trade or the final equity.
 
+Also as one table on [Hugging Face](https://huggingface.co/datasets/photon-research/backtester-torture-test), handy for testing AI assistants.
+
 ## Try one in two minutes
 
 [Case 10](cases/10_same_bar_open_fill/) has five daily bars and one rule: after the first bar that closes above its open, buy 10 shares at the next open and sell at the January 12 close.
